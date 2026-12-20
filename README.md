@@ -9,42 +9,23 @@ A reusable pre-launch and ongoing web application audit skill for **Antigravity*
 
 ---
 
-## Install on Any Machine (Antigravity + Cursor)
+## 1-Line Install (Antigravity + Cursor)
 
-### Windows (PowerShell)
+**Windows (PowerShell):**
 ```powershell
-git clone https://github.com/EmmDubz/WebReview.git
-cd WebReview
-.\install.ps1
+irm https://raw.githubusercontent.com/EmmDubz/WebReview/main/install.ps1 | iex
 ```
 
-Or one-liner without cloning:
-```powershell
-$url = "https://raw.githubusercontent.com/EmmDubz/WebReview/main/review-full/SKILL.md"
-foreach ($d in @("$env:USERPROFILE\.gemini\config\skills\review-full", "$env:USERPROFILE\.cursor\skills\review-full")) {
-  New-Item -ItemType Directory -Force -Path $d | Out-Null
-  Invoke-WebRequest -Uri $url -OutFile "$d\SKILL.md"
-}
-```
-
-### macOS / Linux
+**macOS / Linux:**
 ```bash
-git clone https://github.com/EmmDubz/WebReview.git
-cd WebReview
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/EmmDubz/WebReview/main/install.sh | bash
 ```
 
-Or one-liner without cloning:
-```bash
-for d in "$HOME/.gemini/config/skills/review-full" "$HOME/.cursor/skills/review-full"; do
-  mkdir -p "$d"
-  curl -fsSL https://raw.githubusercontent.com/EmmDubz/WebReview/main/review-full/SKILL.md -o "$d/SKILL.md"
-done
-```
+**Or even simpler:** Just paste this repo URL into Antigravity or Cursor and say *"Install the `review-full` skill from https://github.com/EmmDubz/WebReview"*.
 
 ---
 
 ## Usage
 
 In **Antigravity** or **Cursor**, ask:
-> *"Run a full review of this site using `review-full`"* (or `/review-full`).
+> *"Run a full review of this site using `review-full`"*
